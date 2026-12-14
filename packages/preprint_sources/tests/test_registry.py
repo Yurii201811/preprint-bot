@@ -1,7 +1,9 @@
 """Tests for the source registry."""
 
 import importlib
+import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -20,6 +22,16 @@ from preprint_sources import (
     get_search_provider,
     get_source,
 )
+
+
+def test_import_without_system_timezone_data(monkeypatch):
+    """Load the registry in a fresh interpreter so ZoneInfo cannot reuse cached zones."""
+    monkeypatch.setenv("PYTHONTZPATH", "")
+    subprocess.run(
+        [sys.executable, "-c", "import preprint_sources"],
+        cwd=Path(__file__).parents[1] / "src",
+        check=True,
+    )
 
 
 def test_arxiv_is_registered():

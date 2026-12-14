@@ -1,7 +1,7 @@
 """preprint_sources: fetch, search, taxonomy, and URLs for preprint servers.
 
-A light, dependency-lean package (httpx / feedparser / pylatexenc) shared by
-the pipeline and the web app so neither hardcodes server-specific details.
+A light package shared by the pipeline and the web app so neither hardcodes
+server-specific details.
 """
 
 from .arxiv import ArxivSearchProvider, ArxivSource
